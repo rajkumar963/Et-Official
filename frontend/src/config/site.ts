@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from './env';
+
 /** Central brand + site configuration. Keep user-facing name and domain in one place. */
 export const site = {
   name: 'ET Official',
@@ -29,7 +31,6 @@ export const site = {
  *
  * TODO(owner): the values below were carried over unchanged and look inconsistent —
  *  - whatsapp: displayed "+91 1234567890" but the link is wa.me/1234567890 (placeholder, no country code)
- *  - email: displayed "ettrader@gmail.com" but the link mails techforexvip@gmail.com
  *  - location: displayed "India" but the map link points to Dubai, U.A.E.
  */
 export const contactChannels = {
@@ -41,6 +42,6 @@ export const contactChannels = {
     href: 'https://www.youtube.com/@EngineerTraderofficial',
   },
   instagram: { label: '@officialetzone', href: 'https://www.instagram.com/officialetzone' },
-  email: { label: 'ettrader@gmail.com', href: 'mailto:techforexvip@gmail.com' },
+  email: { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   location: { label: 'India', href: 'https://maps.google.com/?q=Dubai%2C+U.A.E' },
 } as const;

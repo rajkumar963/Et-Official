@@ -1,14 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Lock,
-  PlayCircle,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, PlayCircle, ShieldCheck } from 'lucide-react';
 import type { CourseContentDto } from '@et-trader/shared';
 import { PageHeading, headingActions } from '@/components/ui/page-heading';
 import { Panel } from '@/components/ui/panel';
@@ -19,6 +12,7 @@ import { mono } from '@/components/ui/styles';
 import { coursesApi } from '@/features/commerce/courses.api';
 import { ApiError } from '@/lib/api-client';
 import { cn } from '@/lib/cn';
+import { LessonPlayer } from './lesson-player';
 
 export function CourseViewer({ productId }: { productId: string }) {
   const [content, setContent] = useState<CourseContentDto | null>(null);
@@ -83,7 +77,7 @@ export function CourseViewer({ productId }: { productId: string }) {
       <PageHeading
         eyebrow="STUDY MATERIAL"
         title={content.title}
-        description="Your video lessons, in order. Watch here — downloads are disabled."
+        description="Your video lessons, in order. Watch here in your course workspace."
         actions={
           <div className={headingActions}>
             <Link href="/dashboard/courses" className={buttonClass({ variant: 'secondary' })}>
@@ -108,26 +102,7 @@ export function CourseViewer({ productId }: { productId: string }) {
         <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-5 max-[1000px]:grid-cols-1">
           <div className="grid min-w-0 gap-4">
             <Panel className="overflow-hidden p-0">
-              <div
-                className="relative aspect-video w-full bg-black"
-                onContextMenu={(e) => e.preventDefault()}
-              >
-                {active && (
-                  <iframe
-                    key={active.id}
-                    src={active.embedUrl}
-                    title={active.title}
-                    allow={
-                      active.provider === 'youtube'
-                        ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-                        : 'autoplay; encrypted-media'
-                    }
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="absolute inset-0 h-full w-full border-0"
-                  />
-                )}
-              </div>
+              {active && <LessonPlayer key={active.id} lesson={active} />}
               <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
                   <span className={cn(mono, 'text-[11px] text-violet-3')}>
@@ -157,8 +132,8 @@ export function CourseViewer({ productId }: { productId: string }) {
             </Panel>
             <p className="flex items-center gap-2 text-[12px] text-dim">
               <ShieldCheck size={14} className="shrink-0 text-violet-3" />
-              Lessons stream view-only and can&apos;t be downloaded. Please don&apos;t share or
-              record them — your access is personal.
+              Watch your lessons here. Please don&apos;t share or record them — your access is
+              personal.
             </p>
           </div>
 
@@ -184,9 +159,7 @@ export function CourseViewer({ productId }: { productId: string }) {
                       <span
                         className={cn(
                           'grid size-7 shrink-0 place-items-center rounded-full text-[11px] font-bold',
-                          isActive
-                            ? 'bg-violet text-white'
-                            : 'bg-[#ffffff0d] text-muted',
+                          isActive ? 'bg-violet text-white' : 'bg-[#ffffff0d] text-muted',
                         )}
                       >
                         {isActive ? <PlayCircle size={15} /> : i + 1}
