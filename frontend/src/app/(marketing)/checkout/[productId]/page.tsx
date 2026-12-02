@@ -22,6 +22,13 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
   const product = getProduct(productId);
   if (!product) notFound();
   if (product.comingSoon) redirect(`/ebooks#${product.id}`);
+  if (product.type === 'course' && product.price === 0) {
+    const coursePath = `/dashboard/courses/${product.id}`;
+    const jar = await cookies();
+    if (!jar.has('tj_access') && !jar.has('tj_refresh'))
+      redirect(`/login?next=${encodeURIComponent(coursePath)}`);
+    redirect(coursePath);
+  }
   const query = await searchParams;
   let initialCouponCode = '';
   if (typeof query.coupon === 'string' && product.type === 'course') {

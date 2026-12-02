@@ -20,7 +20,7 @@ import { cn } from '@/lib/cn';
 export const metadata: Metadata = {
   title: 'Trading Courses',
   description:
-    'Explore Binary ET Strategies, Basic to Advanced Binary Trading, and the upcoming Forex Gold Masterclass.',
+    'Start with our free Trading Foundations course, explore binary trading courses, and discover the upcoming Forex Gold Masterclass.',
   alternates: { canonical: '/courses' },
 };
 
@@ -48,19 +48,20 @@ export default function CoursesPage() {
       <main className="min-h-screen px-6 pt-[150px] pb-[110px] max-[560px]:px-[18px] max-[560px]:pt-[120px]">
         <div className="mx-auto max-w-[1192px]">
           <div className={cn(learningIntro, 'mb-[52px]')}>
-            <span className={sectionLabel}>TRADING VIDEO COURSES</span>
+            <span className={sectionLabel}>TRADING COURSES</span>
             <h1>
-              Binary strategies. <span className={gradientText}>Forex focus.</span>
+              Start learning. <span className={gradientText}>Build your foundations.</span>
             </h1>
             <p>
-              Explore Binary ET Strategies and Basic to Advanced Binary Trading, with lifetime
-              access to recorded lessons. Our Forex Gold Masterclass is coming soon.
+              Begin with Trading Foundations, free for everyone. Learn the basics, money management
+              and strategy, then explore our paid binary courses and upcoming Forex Gold
+              Masterclass.
             </p>
           </div>
 
           <section aria-labelledby="binary-courses-heading">
             <h2 id="binary-courses-heading" className={cn(courseSectionTitle, 'mb-6')}>
-              Binary trading courses
+              Trading video courses
             </h2>
             <CoursesSection />
           </section>
@@ -76,7 +77,7 @@ export default function CoursesPage() {
             <div>
               <span className={sectionLabel}>BINARY COURSES</span>
               <h2 id="includes" className={cn(courseSectionTitle, 'mt-3')}>
-                What you get with each course
+                What the paid binary courses include
               </h2>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#a09db4]">
                 Each course is a complete set of recorded lessons you keep. Watch at your own pace
@@ -88,7 +89,7 @@ export default function CoursesPage() {
 
           <section aria-labelledby="how-it-works" className="mt-20">
             <h2 id="how-it-works" className={cn(courseSectionTitle, 'mb-6 text-center')}>
-              How enrollment works
+              How paid course enrollment works
             </h2>
             <EnrollmentSteps />
           </section>

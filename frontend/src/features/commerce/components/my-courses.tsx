@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ExternalLink, GraduationCap, PlayCircle } from 'lucide-react';
 import type { OrderDto } from '@et-trader/shared';
+import { products } from '@et-trader/shared';
 import { buttonClass, textLinkClass } from '@/components/ui/button';
 import { errorBox } from '@/components/ui/form';
 import { headingActions, PageHeading } from '@/components/ui/page-heading';
@@ -134,6 +135,27 @@ export function MyCourses() {
           </div>
         }
       />
+      {products
+        .filter(
+          (product) => product.type === 'course' && product.price === 0 && !product.comingSoon,
+        )
+        .map((product) => (
+          <Panel
+            key={product.id}
+            className="mb-6 flex flex-wrap items-center justify-between gap-5"
+          >
+            <div>
+              <span className="text-sm font-semibold text-cyan">FREE VIDEO COURSE · 0 USDT</span>
+              <h2 className="mt-2">{product.title}</h2>
+              <p className="mt-2 text-sm text-muted">
+                Getting started, money management, strategy and psychology.
+              </p>
+            </div>
+            <Link href={`/dashboard/courses/${product.id}`} className={buttonClass()}>
+              <PlayCircle size={16} /> Watch lessons
+            </Link>
+          </Panel>
+        ))}
       {error && (
         <p className={errorBox} role="alert">
           {error}

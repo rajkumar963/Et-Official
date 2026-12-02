@@ -52,11 +52,12 @@ export default async function CoursePage({ params }: Props) {
       inLanguage: ['en', 'hi'],
     },
     // Priced in USDT, a 1:1 USD stablecoin, so USD is the closest ISO-4217 representation.
+    isAccessibleForFree: course.price === 0,
     offers: {
       '@type': 'Offer',
       price: course.price,
       priceCurrency: 'USD',
-      category: 'Paid',
+      category: course.price === 0 ? 'Free' : 'Paid',
       availability: 'https://schema.org/InStock',
       url: `${site.url}/courses/${course.id}`,
     },

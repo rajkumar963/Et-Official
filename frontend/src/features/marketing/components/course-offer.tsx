@@ -17,6 +17,21 @@ export function CourseOffer({
   const [couponCode, setCouponCode] = useState('');
   const product = getProduct(productId);
   if (!product || product.type !== 'course' || product.comingSoon) return null;
+  if (product.price === 0)
+    return (
+      <div className="relative z-[1] grid gap-3.5">
+        <p className="font-mono text-[28px] font-extrabold text-white">
+          0 <span className="text-sm text-violet-3">USDT</span>
+        </p>
+        <p className="text-sm text-muted">Free video course · no payment required</p>
+        <Link
+          href={`/checkout/${product.id}`}
+          className="flex min-h-12 items-center justify-center rounded-[10px] bg-violet px-4 py-3 text-base font-bold text-white hover:bg-violet/80"
+        >
+          Start free course
+        </Link>
+      </div>
+    );
   const quote = productQuote(product, couponCode);
   const href =
     enrollHref(product) + (couponCode ? `?coupon=${encodeURIComponent(couponCode)}` : '');

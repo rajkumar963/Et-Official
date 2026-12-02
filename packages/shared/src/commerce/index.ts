@@ -15,6 +15,7 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  { id: 'trading-foundations', type: 'course', title: 'Trading Foundations', price: 0 },
   { id: 'basic-to-advanced-course', type: 'course', title: 'Binary ET Strategies', price: 250 },
   { id: 'advanced-to-pro-course', type: 'course', title: 'Basic to Advanced Binary Trading', price: 450 },
   { id: 'price-action-patterns', type: 'ebook', title: 'Price Action Patterns 2.0', price: 30, comingSoon: true },
@@ -44,7 +45,7 @@ export const courseCouponCode = 'ET10';
 /** Calculate from the catalogue price; clients never supply a payable amount. */
 export function productQuote(product: Product, code = '') {
   const couponCode = code.trim().toUpperCase();
-  if (couponCode && (product.type !== 'course' || product.comingSoon))
+  if (couponCode && (product.type !== 'course' || product.comingSoon || product.price === 0))
     throw new Error('Coupons are available only for courses open for enrollment.');
   if (couponCode && couponCode !== courseCouponCode)
     throw new Error('Invalid coupon code. Enter ET10 for 10% off.');
@@ -146,6 +147,8 @@ export const createOrderSchema = z
   .superRefine((input, ctx) => {
     const product = getProduct(input.productId);
     if (!product) return;
+    if (product.price === 0)
+      ctx.addIssue({ code: 'custom', path: ['productId'], message: 'This course is free. Open its lessons without checkout.' });
     try {
       productQuote(product, input.couponCode);
     } catch (error) {

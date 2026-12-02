@@ -20,12 +20,13 @@ async function ownsCourse(userId: string, productId: string) {
   );
 }
 
-/** Study material for a purchased course. Blocked users never reach here (requireAuth stops them). */
+/** Free courses need sign-in only; paid courses still require an approved order. */
 coursesRouter.get('/:productId/content', async (req: Request, res: Response) => {
   const userId = (req as AuthRequest).userId;
   const product = getProduct(String(req.params.productId));
-  if (!product || product.type !== 'course') throw new HttpError(404, 'Course not found.');
-  if (!(await ownsCourse(userId, product.id)))
+  if (!product || product.type !== 'course' || product.comingSoon)
+    throw new HttpError(404, 'Course not found.');
+  if (product.price !== 0 && !(await ownsCourse(userId, product.id)))
     throw new HttpError(403, 'Buy this course to open its lessons.');
   const lessons = await Lesson.find({ productId: product.id }).sort({ order: 1, createdAt: 1 });
   const data: CourseContentDto = {

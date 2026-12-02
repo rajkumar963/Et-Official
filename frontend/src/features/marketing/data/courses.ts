@@ -19,7 +19,7 @@ export interface Course {
   level: string;
   title: string;
   description: string;
-  startDate: string;
+  startDate?: string;
   direction: CourseDirection;
   artworkTitle: string;
   banner?: { src: StaticImageData; alt: string };
@@ -43,6 +43,107 @@ const sharedRequirements = [
 
 /** Product IDs stay stable so existing purchases retain their access. */
 export const courses: Course[] = [
+  {
+    id: 'trading-foundations',
+    number: '00',
+    level: 'FREE BEGINNER COURSE',
+    title: 'Trading Foundations',
+    description:
+      'Start trading with a foundation in money management, strategy and trading psychology.',
+    direction: 'BASIC',
+    artworkTitle: 'START TRADING',
+    price: productPrice('trading-foundations'),
+    oldPrice: null,
+    topics: [
+      'How to start trading',
+      'Market & candlestick basics',
+      'Money management & position sizing',
+      'Building a trading strategy',
+      'Trading psychology & discipline',
+      'Demo practice & journaling',
+    ],
+    bestValue: false,
+    tagline:
+      'A free video course to help you understand trading, manage risk and build a clear practice plan.',
+    overview: [
+      'Trading Foundations is a beginner video course with a fee of 0 USDT. Learn how to get started, understand charts and build good money-management habits.',
+      'Work through strategy, psychology and demo practice at your own pace. Sign in to watch the lessons in My courses as they are added. No payment or approval is required.',
+    ],
+    outcomes: [
+      'Understand how to start trading with a demo account',
+      'Read basic candles, trends and key levels',
+      'Plan risk and position size before a trade',
+      'Build and test a rule-based strategy',
+      'Recognise emotional mistakes and avoid overtrading',
+      'Keep a journal and create a practice plan',
+    ],
+    modules: [
+      {
+        title: 'How to start trading',
+        summary: 'Set up your learning journey before risking real money.',
+        points: [
+          'Trading basics and market types',
+          'Understanding trading platforms and orders',
+          'Setting up a demo account',
+        ],
+      },
+      {
+        title: 'Charts & market basics',
+        summary: 'Learn the foundations of chart reading.',
+        points: [
+          'Candlestick basics',
+          'Trends, support and resistance',
+          'Market conditions and timeframes',
+        ],
+      },
+      {
+        title: 'Money management',
+        summary: 'Build risk awareness into every decision.',
+        points: [
+          'Trading capital and risk limits',
+          'Position sizing and stop-loss planning',
+          'Risk-to-reward and managing drawdown',
+        ],
+      },
+      {
+        title: 'Building a strategy',
+        summary: 'Turn an idea into a repeatable trading plan.',
+        points: [
+          'Entry, exit and invalidation rules',
+          'When to trade and when to skip',
+          'Backtesting and demo practice',
+        ],
+      },
+      {
+        title: 'Psychology & discipline',
+        summary: 'Understand emotions and common trading mistakes.',
+        points: [
+          'Fear of missing out and revenge trading',
+          'Avoiding overtrading',
+          'Building a consistent routine',
+        ],
+      },
+      {
+        title: 'Practice & your trading plan',
+        summary: 'Bring the lessons together with structured practice.',
+        points: [
+          'Keeping a trading journal',
+          'Reviewing decisions and mistakes',
+          'Creating your personal practice plan',
+        ],
+      },
+    ],
+    audience: [
+      'Complete beginners learning how to trade',
+      'Learners working on money management and discipline',
+      'Anyone looking for a free introduction before advanced study',
+    ],
+    requirements: [
+      'A free ET Trader account to watch the videos',
+      'An internet connection',
+      'A demo account and a notebook for practice',
+    ],
+  },
   {
     id: 'basic-to-advanced-course',
     number: '01',
@@ -283,9 +384,14 @@ export const enrollmentSteps = [
 
 export const courseFaqs = [
   {
+    question: 'Is there a free course for beginners?',
+    answer:
+      'Yes. Trading Foundations is a video course priced at 0 USDT. It covers getting started, money management, strategy, psychology and demo practice. Sign in and open it in My courses. No payment or approval is required; videos appear as they are added.',
+  },
+  {
     question: 'How do I receive the course?',
     answer:
-      'Course lessons are provided in a Google Drive folder. After our team approves your payment, access is shared to the Gmail address you entered at checkout and the link appears in My courses.',
+      'Paid binary course lessons are provided in a Google Drive folder after payment approval. Trading Foundations costs 0 USDT and its video lessons open directly in My courses after sign-in.',
   },
   {
     question: 'How do I pay?',
@@ -294,7 +400,8 @@ export const courseFaqs = [
   },
   {
     question: 'Which language are the lessons in?',
-    answer: 'The courses are taught in Hindi and English.',
+    answer:
+      'Paid binary courses are taught in Hindi and English. For Trading Foundations, follow the language of each uploaded video lesson.',
   },
   {
     question: 'How long does approval take?',

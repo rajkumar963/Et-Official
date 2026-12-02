@@ -58,11 +58,23 @@ function PurchaseCard({ course }: { course: Course }) {
           <p className="mb-4 font-mono text-[10px] font-bold tracking-[0.14em] text-[#8f8ca5]">
             THIS COURSE INCLUDES
           </p>
-          <CourseIncludes />
+          <CourseIncludes
+            items={
+              course.price === 0
+                ? [
+                    'Video lessons as they are added',
+                    'Free access — 0 USDT',
+                    'Beginner-friendly curriculum',
+                    'Watch directly in My courses',
+                  ]
+                : undefined
+            }
+          />
         </div>
         <p className="mt-5 rounded-[10px] border border-[#ffffff0f] bg-[#ffffff05] px-3.5 py-3 text-[11px] leading-[1.6] text-[#8f8ca5]">
-          Pay in USDT on TRC20, BEP20 or ERC20. Every payment is verified by our team; once
-          approved, the course is shared to your Gmail and appears in My courses.
+          {course.price === 0
+            ? 'Sign in and open the video lessons in My courses. No payment, transaction ID or approval is required. Lessons will appear as they are added.'
+            : 'Pay in USDT on TRC20, BEP20 or ERC20. Every payment is verified by our team; once approved, the course is shared to your Gmail and appears in My courses.'}
         </p>
       </div>
     </aside>
@@ -92,7 +104,7 @@ export function CourseDetails({ course }: { course: Course }) {
           <p className="mt-4 max-w-[620px] text-[17px] leading-[1.65] text-[#b3b0c6]">
             {course.tagline}
           </p>
-          <CourseStartDate date={course.startDate} />
+          {course.startDate && <CourseStartDate date={course.startDate} />}
           <ul className="mt-6 flex list-none flex-wrap gap-2">
             {course.topics.map((topic) => (
               <li
@@ -214,7 +226,23 @@ export function CourseDetails({ course }: { course: Course }) {
           </div>
 
           <Section id="enrollment" title="How enrollment works">
-            <EnrollmentSteps />
+            <EnrollmentSteps
+              steps={
+                course.price === 0
+                  ? [
+                      { title: 'Create a free account', text: 'Sign up or log in to ET Trader.' },
+                      {
+                        title: 'Open the course',
+                        text: 'Choose Trading Foundations in My courses. The fee is 0 USDT, with no checkout payment.',
+                      },
+                      {
+                        title: 'Watch the lessons',
+                        text: 'Play the available videos in order. New lessons appear here as they are added.',
+                      },
+                    ]
+                  : undefined
+              }
+            />
           </Section>
 
           <Section id="faq" title="Frequently asked questions">
@@ -225,7 +253,7 @@ export function CourseDetails({ course }: { course: Course }) {
 
       <section aria-labelledby="more-courses" className="mt-24">
         <h2 id="more-courses" className={cn(courseSectionTitle, 'mb-6 text-center')}>
-          Explore the other course
+          Explore other courses
         </h2>
         <CoursesSection
           exclude={course.id}

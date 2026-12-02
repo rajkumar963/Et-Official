@@ -248,13 +248,13 @@ export function LandingPage() {
           id="courses"
         >
           <div className={learningIntro}>
-            <span className={kicker}>TRADING VIDEO COURSES</span>
+            <span className={kicker}>TRADING COURSES</span>
             <h2 className={learningHeading}>
-              Trading courses for <span className={gradientText}>binary and forex.</span>
+              Your trading journey <span className={gradientText}>starts here.</span>
             </h2>
             <p className={learningText}>
-              Learn Binary ET Strategies or build your skills from Basic to Advanced.
-              Our dedicated Forex Gold Masterclass is coming soon.
+              Start with our free Trading Foundations course, then explore binary trading
+              lessons and the upcoming Forex Gold Masterclass.
             </p>
           </div>
           <CoursesSection />

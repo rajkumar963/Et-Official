@@ -21,16 +21,25 @@ export function CourseViewer({ productId }: { productId: string }) {
   const [locked, setLocked] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+    setContent(null);
+    setError('');
+    setLocked(false);
     coursesApi
       .content(productId)
       .then((data) => {
+        if (cancelled) return;
         setContent(data);
         setCurrent(0);
       })
       .catch((e) => {
+        if (cancelled) return;
         if (e instanceof ApiError && e.status === 403) setLocked(true);
         else setError((e as Error).message);
       });
+    return () => {
+      cancelled = true;
+    };
   }, [productId]);
 
   if (locked)

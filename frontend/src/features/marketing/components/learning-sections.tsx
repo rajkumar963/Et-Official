@@ -43,7 +43,7 @@ export function CoursesSection({
   return (
     <div
       className={cn(
-        'grid grid-cols-2 items-stretch gap-[18px] max-[760px]:mx-auto max-[760px]:max-w-[560px] max-[760px]:grid-cols-1',
+        'grid grid-cols-3 items-stretch gap-[18px] max-[1000px]:grid-cols-2 max-[760px]:mx-auto max-[760px]:max-w-[560px] max-[760px]:grid-cols-1',
         className,
       )}
     >
@@ -74,7 +74,7 @@ export function CoursesSection({
             <p className="mt-[5px] min-h-[45px] text-[14px] leading-[1.6] text-[#9ab3d5]">
               {course.description}
             </p>
-            <CourseStartDate date={course.startDate} />
+            {course.startDate && <CourseStartDate date={course.startDate} />}
             <ul className="mt-3 grid list-none grid-cols-2 gap-x-[10px] gap-y-2 border-y border-[#ffffff10] py-3">
               <li className={masterclassFeature}>
                 <MonitorPlay size={13} />
@@ -86,11 +86,11 @@ export function CoursesSection({
               </li>
               <li className={masterclassFeature}>
                 <Languages size={13} />
-                Hindi &amp; English
+                {course.price === 0 ? 'Beginner friendly' : 'Hindi & English'}
               </li>
               <li className={masterclassFeature}>
                 <FolderOpen size={13} />
-                Google Drive access
+                {course.price === 0 ? 'Watch in My courses' : 'Google Drive access'}
               </li>
             </ul>
             <ul className="mt-5 mb-6 grid list-none gap-2.5 text-[14px] text-[#e2e6ef]">
@@ -124,8 +124,8 @@ export function CoursesSection({
       ))}
       {showNote && (
         <p className={checkoutNote}>
-          Pay in USDT (TRC20, BEP20 or ERC20). After our team approves your payment, the course is
-          shared to your Gmail.
+          Paid courses: pay in USDT (TRC20, BEP20 or ERC20). After our team approves your payment,
+          the course is shared to your Gmail.
         </p>
       )}
     </div>

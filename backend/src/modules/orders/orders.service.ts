@@ -114,6 +114,8 @@ const activeStatuses = ['awaiting_payment', 'submitted', 'approved'];
 export async function checkoutConfig(userId: string, productId: string): Promise<CheckoutConfig> {
   const product = getProduct(productId);
   if (!product) throw new HttpError(404, 'This product does not exist.');
+  if (product.price === 0)
+    throw new HttpError(409, 'This course is free. Open its lessons without checkout.');
   if (product.comingSoon)
     throw new HttpError(409, 'This e-book is coming soon. Orders are not open yet.');
   let existing = await Order.findOne({
@@ -158,7 +160,10 @@ export async function checkoutConfig(userId: string, productId: string): Promise
  * network). Price and wallet come from the server, never from the browser.
  */
 export async function createOrder(userId: string, input: CreateOrderInput) {
-  const product = getProduct(input.productId)!;
+  const product = getProduct(input.productId);
+  if (!product) throw new HttpError(404, 'This product does not exist.');
+  if (product.price === 0)
+    throw new HttpError(409, 'This course is free. Open its lessons without checkout.');
   if (product.comingSoon)
     throw new HttpError(409, 'This e-book is coming soon. Orders are not open yet.');
   let quote;
