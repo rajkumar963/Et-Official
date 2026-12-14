@@ -2,16 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Check,
-  ChevronRight,
-  Sparkles,
-  Flame,
-  Zap,
-  Send,
-} from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, ChevronRight, Sparkles, Flame, Zap, Send } from 'lucide-react';
 import { DashboardPreview } from './dashboard-preview';
 import { MarketCanvas } from '@/components/effects/market-canvas';
 import { Magnetic, prefersReducedMotion } from '@/components/effects/motion';

@@ -50,9 +50,9 @@ export function CoursesSection({
       {shown.map((course) => (
         <article
           className={cn(
-            'group relative flex min-w-0 scroll-mt-[100px] flex-col overflow-hidden rounded-[16px] border border-[#ffffff12] bg-[linear-gradient(160deg,#0d1018_0%,#090b11_70%)] shadow-[0_18px_55px_#0005] [transition:border-color_0.25s,translate_0.25s] hover:-translate-y-1',
+            'group relative flex min-w-0 scroll-mt-[100px] flex-col overflow-hidden rounded-lg border border-[#ffffff20] bg-[#101713] [transition:border-color_0.25s,translate_0.25s] hover:-translate-y-1',
             // The best-value course keeps its cyan border, even on hover.
-            course.bestValue ? 'border-[#22d3ee66]' : 'hover:border-[#8b5cf680]',
+            course.bestValue ? 'border-[#b9ef7766]' : 'hover:border-[#b9ef7780]',
           )}
           id={course.id}
           key={course.id}
@@ -106,7 +106,7 @@ export function CoursesSection({
             <div className="mt-auto">
               {course.oldPrice && (
                 <p className="mb-[7px] text-[9px] text-[#7990af]">
-                  <s className="text-[#69748a]">{course.oldPrice} USDT</s> · save{' '}
+                  <s className="text-[#69748a]">{course.oldPrice} USDT</s> Â· save{' '}
                   {course.oldPrice - course.price} USDT
                 </p>
               )}
@@ -114,7 +114,7 @@ export function CoursesSection({
               <Link
                 className="relative z-[1] mt-[10px] flex items-center justify-center gap-[7px] text-[13px] font-bold text-[#e1e5ec] hover:text-violet-3"
                 href={courseDetailsHref(course)}
-                aria-label={`${course.title} — full course details`}
+                aria-label={`${course.title} â€” full course details`}
               >
                 Course details <ArrowRight size={13} />
               </Link>
