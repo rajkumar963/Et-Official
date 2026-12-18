@@ -4,6 +4,9 @@ import { useId, useState } from 'react';
 import { Check, Tag, X } from 'lucide-react';
 import { courseCouponCode, productQuote, type Product } from '@et-trader/shared';
 
+/** Coupon box is hidden for now. Set to true to show it again on course pages and checkout. */
+const COUPONS_ENABLED = false;
+
 export function CourseCoupon({
   product,
   value,
@@ -16,7 +19,7 @@ export function CourseCoupon({
   const id = useId();
   const [draft, setDraft] = useState('');
   const [error, setError] = useState('');
-  if (product.type !== 'course' || product.comingSoon) return null;
+  if (!COUPONS_ENABLED || product.type !== 'course' || product.comingSoon) return null;
 
   function apply() {
     try {

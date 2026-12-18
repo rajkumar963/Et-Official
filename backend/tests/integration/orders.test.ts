@@ -124,6 +124,26 @@ test('orders: checkout, payment submission, email review link, admin portal and 
     const stats = await admin.get('/api/v1/admin/stats');
     assert.equal(stats.status, 200);
     assert(stats.body.data.orders.submitted >= 1);
+
+    // Dashboard insights: admin only, validated range, today's order counted.
+    const insights = await admin.get('/api/v1/admin/insights?range=7d');
+    assert.equal(insights.status, 200);
+    assert.equal(insights.body.data.series.length, 7);
+    assert(insights.body.data.funnel.submitted >= 1);
+    assert(insights.body.data.series.at(-1).orders >= 1);
+    assert(insights.body.data.pendingReview >= 1);
+    const course = insights.body.data.courses.find(
+      (c: { productId: string }) => c.productId === productId,
+    );
+    assert.equal(typeof course.lessons.youtube, 'number');
+    assert.equal(typeof course.lessons.drive, 'number');
+    assert.equal(typeof course.students, 'number');
+    assert.equal(
+      insights.body.data.courses.find((c: { price: number }) => c.price === 0).students,
+      null,
+    );
+    assert.equal((await admin.get('/api/v1/admin/insights?range=5y')).status, 422);
+    assert.equal((await buyer.get('/api/v1/admin/insights')).status, 403);
     const listed = await admin.get(`/api/v1/admin/orders?status=submitted&q=${order.orderNumber}`);
     assert.equal(listed.body.data.length, 1);
     assert.equal(listed.body.data[0].user.email, buyerEmail);

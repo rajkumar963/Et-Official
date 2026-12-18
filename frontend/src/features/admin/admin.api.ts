@@ -2,7 +2,9 @@ import {
   orderStatuses,
   type AdminLessonDto,
   type AdminOrderDto,
+  type AdminInsights,
   type AdminStats,
+  type InsightRange,
   type AdminUserDto,
   type LessonInput,
   type OrderStatus,
@@ -23,6 +25,8 @@ export const isOrderFilter = (value: unknown): value is OrderFilter =>
 
 export const adminService = {
   stats: () => api<AdminStats>('/admin/stats'),
+  insights: (range: InsightRange) =>
+    api<AdminInsights>(`/admin/insights?range=${encodeURIComponent(range)}`),
   orders: ({ status = 'all', q = '' }: { status?: OrderFilter; q?: string } = {}) => {
     const params = new URLSearchParams({ status });
     if (q.trim()) params.set('q', q.trim());
@@ -40,11 +44,6 @@ export const adminService = {
   unblockUser: (id: string) =>
     post<{ id: string; blocked: boolean }>(`/admin/users/${encodeURIComponent(id)}/unblock`),
   products: () => api<ProductSettingDto[]>('/admin/products'),
-  updateProduct: (productId: string, data: { accessUrl: string; accessNote?: string }) =>
-    api<ProductSettingDto>(`/admin/products/${encodeURIComponent(productId)}`, {
-      method: 'PUT',
-      body: JSON.stringify(data),
-    }),
   lessons: (productId: string) =>
     api<AdminLessonDto[]>(`/admin/products/${encodeURIComponent(productId)}/lessons`),
   addLesson: (productId: string, data: LessonInput) =>

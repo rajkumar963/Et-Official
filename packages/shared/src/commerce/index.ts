@@ -236,6 +236,81 @@ export interface AdminStats {
   recentOrders: AdminOrderDto[];
 }
 
+/* ───────────────────────── Admin dashboard (insights) ───────────────────────── */
+
+export const insightRanges = ['7d', '30d', '90d', '12m'] as const;
+export type InsightRange = (typeof insightRanges)[number];
+
+/** A metric for the selected period next to the same-length period right before it. */
+export interface InsightMetric {
+  value: number;
+  previous: number;
+}
+
+/** One time bucket (a UTC day, or a UTC month for 12m). */
+export interface InsightPoint {
+  /** YYYY-MM-DD for days, YYYY-MM for months. */
+  date: string;
+  /** USDT from orders approved in this bucket. */
+  revenue: number;
+  /** Orders approved in this bucket. */
+  sales: number;
+  /** Orders started (checkout opened) in this bucket. */
+  orders: number;
+  /** Accounts created in this bucket. */
+  signups: number;
+  /** Journal trades logged in this bucket. */
+  trades: number;
+  /** Course videos (lessons) added in this bucket. */
+  lessons: number;
+}
+
+export interface AdminInsights {
+  range: InsightRange;
+  bucket: 'day' | 'month';
+  /** ISO start (inclusive) and end (exclusive) of the period. */
+  from: string;
+  to: string;
+  kpis: {
+    revenue: InsightMetric;
+    sales: InsightMetric;
+    signups: InsightMetric;
+    /** Approved ÷ started orders created in the period, as a percentage. */
+    conversionRate: InsightMetric;
+    averageOrderValue: InsightMetric;
+    /** Distinct users who logged at least one trade in the period. */
+    activeTraders: InsightMetric;
+  };
+  /** Right now, not period-bound. */
+  pendingReview: number;
+  /** Median hours from payment submitted to review, for orders reviewed in the period. */
+  medianReviewHours: number | null;
+  series: InsightPoint[];
+  /** Orders created in the period, by how far they got. */
+  funnel: { started: number; submitted: number; approved: number; rejected: number };
+  byProduct: {
+    productId: string;
+    title: string;
+    type: ProductType;
+    revenue: number;
+    sales: number;
+  }[];
+  byNetwork: { network: PaymentNetwork; revenue: number; sales: number }[];
+  /** Every course in the catalogue as it stands now (not period-bound). */
+  courses: {
+    productId: string;
+    title: string;
+    price: number;
+    /** Videos per provider; total is their sum. */
+    lessons: Record<LessonProvider, number>;
+    /** Videos added during the selected period. */
+    lessonsAddedInPeriod: number;
+    lastLessonAt: string | null;
+    /** Buyers with active access (approved, not revoked). Null for free courses: open to all. */
+    students: number | null;
+  }[];
+}
+
 export interface CheckoutConfig {
   product: Product;
   /** Networks that have a wallet address configured. */

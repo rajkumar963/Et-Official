@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import {
   getProduct,
+  insightRanges,
   lessonInputSchema,
   lessonReorderSchema,
   lessonSource,
@@ -13,6 +14,7 @@ import {
   reviewActionSchema,
   type AdminLessonDto,
   type AdminStats,
+  type InsightRange,
   type LessonProvider,
   type AdminUserDto,
   type OrderStatus,
@@ -26,6 +28,7 @@ import { Order } from '../../models/Order';
 import { ProductSetting } from '../../models/ProductSetting';
 import { User, isAdmin } from '../../models/User';
 import { HttpError } from '../../utils/http-error';
+import { buildInsights } from './insights';
 import {
   approveOrder,
   findByReviewToken,
@@ -126,6 +129,13 @@ adminRouter.get('/stats', async (_req: Request, res: Response) => {
     recentOrders: await Promise.all(recent.map(toAdminOrderDto)),
   };
   res.json({ data });
+});
+
+adminRouter.get('/insights', async (req: Request, res: Response) => {
+  const range = typeof req.query.range === 'string' ? req.query.range : '30d';
+  if (!(insightRanges as readonly string[]).includes(range))
+    throw new HttpError(422, 'Unknown range. Use 7d, 30d, 90d or 12m.');
+  res.json({ data: await buildInsights(range as InsightRange) });
 });
 
 adminRouter.get('/orders', async (req: Request, res: Response) => {

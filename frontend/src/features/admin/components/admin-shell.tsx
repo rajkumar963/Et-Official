@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   ArrowLeft,
-  BookKey,
+  ChartColumnBig,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -30,9 +30,9 @@ const mobileOnly = 'hidden max-[700px]:inline-flex';
 
 const navigation = [
   { name: 'Overview', href: '/admin', icon: LayoutDashboard },
+  { name: 'Dashboard', href: '/admin/dashboard', icon: ChartColumnBig },
   { name: 'Orders', href: '/admin/orders', icon: ReceiptText },
   { name: 'Users', href: '/admin/users', icon: Users },
-  { name: 'Course access', href: '/admin/products', icon: BookKey },
   { name: 'Course lessons', href: '/admin/lessons', icon: PlaySquare },
   { name: 'Analytics', href: '/admin/analytics', icon: ChartNoAxesCombined },
 ];

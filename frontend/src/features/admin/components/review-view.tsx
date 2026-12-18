@@ -11,7 +11,7 @@ import { buttonClass } from '@/components/ui/button';
 import { errorBox, label, textarea } from '@/components/ui/form';
 import { eyebrow, mono, surface } from '@/components/ui/styles';
 import { cn } from '@/lib/cn';
-import { MissingAccessWarning, OrderFields } from './order-detail';
+import { OrderFields } from './order-detail';
 import { Loading, StatusBadge, usdt } from './order-ui';
 
 type LinkProblem = 'invalid' | 'expired';
@@ -178,11 +178,10 @@ export function ReviewView({ token }: { token: string }) {
                 </p>
               )}
 
-              <OrderFields order={order} portal={false} />
+              <OrderFields order={order} />
 
               {review.actionable && !result && (
                 <div className="flex flex-col gap-4 border-t border-line pt-5">
-                  {!order.accessUrl && <MissingAccessWarning />}
                   {mode === 'reject' && (
                     <label className={label}>
                       Reason for rejecting (emailed to the buyer)

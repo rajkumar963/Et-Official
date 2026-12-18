@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, Check, RotateCcw, ShieldOff, X } from 'lucide-react';
+import { Check, RotateCcw, ShieldOff, X } from 'lucide-react';
 import { networkInfo, rejectOrderSchema, type AdminOrderDto } from '@et-trader/shared';
 import { adminService } from '@/features/admin/admin.api';
 import { Modal } from '@/components/ui/modal';
@@ -43,7 +43,7 @@ function Field({
 const dash = <span className="text-dim">—</span>;
 
 /** Every field of an order, used by the detail modal and the email review page. */
-export function OrderFields({ order, portal = true }: { order: AdminOrderDto; portal?: boolean }) {
+export function OrderFields({ order }: { order: AdminOrderDto }) {
   return (
     <div className="grid w-full grid-cols-2 gap-2.5 max-[700px]:grid-cols-1">
       <Field name="Product">
@@ -100,47 +100,7 @@ export function OrderFields({ order, portal = true }: { order: AdminOrderDto; po
           <span className="whitespace-pre-wrap text-[#ffadb5]">{order.rejectReason}</span>
         </Field>
       )}
-      <Field name="Configured access link" wide>
-        {order.accessUrl ? (
-          <a
-            href={order.accessUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-violet-3 wrap-anywhere hover:text-white"
-          >
-            {order.accessUrl}
-          </a>
-        ) : (
-          <span className="text-amber">
-            Not set for this product yet
-            {portal && (
-              <>
-                {' · '}
-                <Link href="/admin/products" className="underline">
-                  Set it under Course access
-                </Link>
-              </>
-            )}
-          </span>
-        )}
-        {order.accessNote && (
-          <span className="mt-1 block text-[12px] text-muted">{order.accessNote}</span>
-        )}
-      </Field>
     </div>
-  );
-}
-
-/** Warning shown before approving a product that has no access link configured. */
-export function MissingAccessWarning() {
-  return (
-    <p className="flex items-start gap-2 rounded-[11px] border border-[#fbbf2440] bg-[#fbbf2412] px-[13px] py-[11px] text-[12.5px] text-[#fde68a]">
-      <AlertTriangle size={15} className="mt-px shrink-0" />
-      <span>
-        No access link is configured for this product, so the approval email won&apos;t include one.
-        Add it under Course access before or right after approving.
-      </span>
-    </p>
   );
 }
 
@@ -229,7 +189,6 @@ export function OrderDetail({
               on {order.network} for this transaction. The buyer gets access and an email with the
               access link.
             </p>
-            {!order.accessUrl && <MissingAccessWarning />}
           </div>
         )}
         {mode === 'reject' && (
