@@ -1,4 +1,4 @@
-/** Broker identities and account links for the Account and Update pages. */
+/** Broker identities and account links for the broker pages. */
 
 export type Broker = {
   id: 'quotex' | 'binolla' | 'xm' | 'elefin' | 'exness';
@@ -54,7 +54,7 @@ export type BrokerPageData = {
 const openAccountSteps = [
   {
     title: 'Open your account',
-    text: 'Choose "Visit broker" to open the broker’s registration page. The card identifies whether you are using a partner link or an official account link.',
+    text: 'Choose "Visit broker" to open the broker’s registration page.',
   },
   {
     title: 'Verify & fund',

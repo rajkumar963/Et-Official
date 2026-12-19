@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { VerifyEmailForm } from '@/features/auth/components/verify-email-form';
 
 export const metadata: Metadata = {
@@ -7,10 +6,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function VerifyEmailPage() {
-  return (
-    <Suspense fallback={<p>Loading…</p>}>
-      <VerifyEmailForm />
-    </Suspense>
-  );
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default async function VerifyEmailPage({ searchParams }: Props) {
+  const { next } = await searchParams;
+  return <VerifyEmailForm next={typeof next === 'string' ? next : null} />;
 }

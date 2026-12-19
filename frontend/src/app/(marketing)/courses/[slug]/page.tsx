@@ -13,16 +13,25 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return courses.map((course) => ({ slug: course.id }));
+  return courses.map((course) => ({ slug: course.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourse((await params).slug);
   if (!course) return {};
+  const price = course.price === 0 ? 'Free' : `${course.price} USDT`;
+  const description = `${course.tagline} ${price} · recorded video course in Hindi and English with lifetime access.`;
+  // Open Graph is set here too; otherwise link previews fall back to the site-wide journal text.
   return {
     title: course.title,
-    description: `${course.tagline} ${course.price} USDT · recorded video course with lifetime access.`,
-    alternates: { canonical: `/courses/${course.id}` },
+    description,
+    alternates: { canonical: `/courses/${course.slug}` },
+    openGraph: {
+      title: `${course.title} | ${site.name}`,
+      description,
+      url: `/courses/${course.slug}`,
+    },
+    twitter: { title: `${course.title} | ${site.name}`, description },
   };
 }
 
@@ -35,7 +44,7 @@ export default async function CoursePage({ params }: Props) {
     '@type': 'Course',
     name: course.title,
     description: course.description,
-    url: `${site.url}/courses/${course.id}`,
+    url: `${site.url}/courses/${course.slug}`,
     inLanguage: ['en', 'hi'],
     educationalLevel: course.level,
     teaches: course.outcomes,
@@ -59,7 +68,7 @@ export default async function CoursePage({ params }: Props) {
       priceCurrency: 'USD',
       category: course.price === 0 ? 'Free' : 'Paid',
       availability: 'https://schema.org/InStock',
-      url: `${site.url}/courses/${course.id}`,
+      url: `${site.url}/courses/${course.slug}`,
     },
   };
   return (

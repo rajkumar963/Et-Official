@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { ArrowUpRight, MailCheck, RotateCw } from 'lucide-react';
 import type { VerificationStatus } from '@et-trader/shared';
 import { Brand } from '@/components/ui/brand';
@@ -12,9 +12,8 @@ import { afterLoginPath, authService } from '@/features/auth/auth.api';
 import { ApiError } from '@/lib/api-client';
 import { cn } from '@/lib/cn';
 
-export function VerifyEmailForm() {
+export function VerifyEmailForm({ next = null }: { next?: string | null }) {
   const router = useRouter();
-  const params = useSearchParams();
   const [status, setStatus] = useState<VerificationStatus | null>(null);
   const [missing, setMissing] = useState(false);
   const [code, setCode] = useState('');
@@ -49,7 +48,7 @@ export function VerifyEmailForm() {
     setNotice('');
     try {
       await authService.verifyEmail(code);
-      router.replace(afterLoginPath(params.get('next')));
+      router.replace(afterLoginPath(next));
       router.refresh();
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) setMissing(true);

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Instagram, Send, Youtube } from 'lucide-react';
 import { Brand } from '@/components/ui/brand';
 import { contactChannels } from '@/config/site';
+import { legalLinks } from '@/features/legal/legal-page';
 
 const footerGroups = [
   {
@@ -150,6 +151,13 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/[0.07] pt-5 text-[12px] leading-[1.6] text-[#77738b] max-[560px]:flex-col max-[560px]:items-start">
           <p>© {new Date().getFullYear()} ET Official. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
+            {legalLinks.map(({ href, label }) => (
+              <Link key={href} href={href} className="py-1 transition-colors hover:text-[#ddd0ff]">
+                {label}
+              </Link>
+            ))}
+          </nav>
           <p className="flex items-center gap-2">
             <span className="h-px w-5 bg-[#a78bfa55]" aria-hidden="true" />
             Reflect. Refine. Repeat.

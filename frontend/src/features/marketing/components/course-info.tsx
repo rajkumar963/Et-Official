@@ -21,6 +21,15 @@ export const courseSectionTitle =
 const includeIcons = [MonitorPlay, InfinityIcon, Languages, FolderOpen];
 
 export function CourseStartDate({ date }: { date: string }) {
+  // Once the start date has passed (pages are regenerated on each deploy), say so plainly.
+  if (new Date(`${date}T00:00:00Z`).getTime() <= Date.now()) {
+    return (
+      <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#4ade8033] bg-[#4ade800c] px-3 py-2 text-[13px] leading-[1.5] text-gain">
+        <CalendarDays size={16} className="shrink-0" aria-hidden="true" />
+        <span className="font-semibold">Available now</span>
+      </p>
+    );
+  }
   const label = new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'long',

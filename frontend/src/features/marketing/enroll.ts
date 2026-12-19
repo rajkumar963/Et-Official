@@ -1,7 +1,7 @@
 import type { Course } from './data/courses';
 
 /** Course details page. */
-export const courseDetailsHref = (course: Pick<Course, 'id'>) => `/courses/${course.id}`;
+export const courseDetailsHref = (course: Pick<Course, 'slug'>) => `/courses/${course.slug}`;
 
 /** Checkout for any product (course or e-book). Signed-out visitors are sent to log in first. */
 export const checkoutHref = (product: { id: string }) =>

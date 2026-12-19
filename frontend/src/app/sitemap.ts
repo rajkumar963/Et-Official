@@ -12,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/brokers/binary', priority: 0.7 },
     { path: '/brokers/forex', priority: 0.7 },
     { path: '/contact', priority: 0.6 },
+    { path: '/privacy', priority: 0.3 },
+    { path: '/terms', priority: 0.3 },
+    { path: '/refund', priority: 0.3 },
+    { path: '/risk-disclosure', priority: 0.3 },
   ];
 
   return [
@@ -22,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: entry.priority,
     })),
     ...courses.map((course) => ({
-      url: `${site.url}/courses/${course.id}`,
+      url: `${site.url}/courses/${course.slug}`,
       lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.8,

@@ -44,8 +44,11 @@ export function CourseArtwork({
   }
 
   const gradientId = `chart-${course.id}-${variant}`;
+  // Decorative cover: the course title is already the card heading, so screen readers and
+  // crawlers skip it (otherwise its words run together, e.g. "ET TRADERTRADING COURSE").
   return (
     <div
+      aria-hidden="true"
       className={cn(
         'relative isolate flex aspect-[1.76] flex-col justify-between overflow-hidden border-b border-[#8b5cf644] px-5 pt-4 pb-5',
         artworkBackground[course.direction],

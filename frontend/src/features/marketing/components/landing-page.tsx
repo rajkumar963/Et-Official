@@ -148,7 +148,7 @@ function PerformanceSnapshot() {
             </span>
           ) : (
             <span className="font-mono text-[10px] tracking-[0.1em] text-[#77748c] uppercase">
-              {checked ? (signedIn ? 'Journal unavailable' : 'Sample preview') : 'Loading your journal…'}
+              {checked && signedIn ? 'Journal unavailable' : 'Sample preview'}
             </span>
           )}
         </div>

@@ -467,6 +467,17 @@ function PayStep({
         <button className={buttonClass({ fullWidth: true })} disabled={busy || !txHash.trim()}>
           {busy ? 'Submitting…' : 'Submit payment for verification'} <ArrowRight size={16} />
         </button>
+        <p className="text-center text-[12px] leading-[1.6] text-muted">
+          By submitting you agree to our{' '}
+          <Link href="/terms" className="underline underline-offset-2 hover:text-white">
+            Terms
+          </Link>{' '}
+          and{' '}
+          <Link href="/refund" className="underline underline-offset-2 hover:text-white">
+            Refund Policy
+          </Link>
+          .
+        </p>
       </form>
     </div>
   );

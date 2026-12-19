@@ -1,7 +1,8 @@
 'use client';
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { getProduct, paymentNetworks } from '@et-trader/shared';
 import { ArrowUpRight, Eye, EyeOff, ShieldCheck, Flame, Target, Zap } from 'lucide-react';
 import { API_URL } from '@/config/env';
 import { afterLoginPath, authService } from '@/features/auth/auth.api';
@@ -23,13 +24,29 @@ const floats: { icon: typeof Zap; tone: Tone; label: string; value: string }[] =
   { icon: Flame, tone: 'amber', label: 'Current streak', value: '6 green days' },
 ];
 
-export function AuthForm({ signup = false }: { signup?: boolean }) {
+/** The product a signed-out buyer was heading to, read from ?next=/checkout/<id>. */
+function pendingPurchase(next: string | null) {
+  const match = next?.match(/^\/(?:checkout|dashboard\/courses)\/([\w-]+)/);
+  const product = match ? getProduct(decodeURIComponent(match[1])) : undefined;
+  return product && !product.comingSoon ? product : undefined;
+}
+
+export function AuthForm({
+  signup = false,
+  next = null,
+  errorCode = null,
+}: {
+  signup?: boolean;
+  /** Where to go after signing in (?next=). Read on the server so the form renders without JS. */
+  next?: string | null;
+  errorCode?: string | null;
+}) {
+  const purchase = pendingPurchase(next);
   const router = useRouter();
-  const params = useSearchParams();
   const [error, setError] = useState(
-    params.get('error') === 'google'
+    errorCode === 'google'
       ? 'Google sign-in failed. If you already have an email account, sign in below.'
-      : params.get('error') === 'google-unavailable'
+      : errorCode === 'google-unavailable'
         ? 'Google sign-in has not been configured yet. Use email sign-in to continue.'
         : '',
   );
@@ -44,7 +61,6 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
       const result = signup
         ? await authService.signup(data as { name: string; email: string; password: string })
         : await authService.login(data as { email: string; password: string });
-      const next = params.get('next');
       if (result.status === 'verification_required') {
         router.replace(next ? `/verify-email?next=${encodeURIComponent(next)}` : '/verify-email');
       } else {
@@ -114,6 +130,27 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
       </div>
       <div className="relative flex items-center justify-center px-[35px] py-[60px] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(#ffffff0e_1px,transparent_1px)] before:bg-[length:24px_24px] before:[mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)] before:content-[''] max-[900px]:px-[22px] max-[900px]:py-10 max-[700px]:items-start max-[700px]:px-4 max-[700px]:pt-2.5 max-[700px]:pb-[50px]">
         <div className="w-full max-w-[410px] animate-[rise_0.8s_0.15s_var(--ease-smooth)_both,rotate-angle_9s_linear_infinite] rounded-[26px] border border-transparent p-[34px] shadow-[0_40px_100px_#00000088] backdrop-blur-[20px] [background:linear-gradient(180deg,#14122299,#0d0c17ee)_padding-box,conic-gradient(from_var(--angle),#ffffff14_0_60%,#8b5cf6_72%,#22d3ee_80%,#ffffff14_92%)_border-box] max-[900px]:p-[26px] max-[700px]:px-5 max-[700px]:py-6">
+          {purchase && (
+            <section
+              aria-label="Your order"
+              className="mb-5 rounded-2xl border border-[#a78bfa33] bg-[#8b5cf60f] px-4 py-3.5"
+            >
+              <p className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-violet-3 uppercase">
+                {purchase.price === 0 ? 'You are enrolling in' : 'Your order'}
+              </p>
+              <div className="mt-1.5 flex items-baseline justify-between gap-4">
+                <span className="text-[14.5px] font-semibold">{purchase.title}</span>
+                <span className="shrink-0 font-mono text-[14.5px] font-semibold">
+                  {purchase.price === 0 ? 'Free' : `${purchase.price} USDT`}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[12px] leading-[1.6] text-muted">
+                {purchase.price === 0
+                  ? 'Sign in to open the lessons in My courses. No payment needed.'
+                  : `Sign in to continue. Next you pay in USDT on ${paymentNetworks.join(', ')}; our team approves the payment and the course appears in My courses.`}
+              </p>
+            </section>
+          )}
           <Badge>YOUR PERSONAL TRADING WORKSPACE</Badge>
           <h2 className="mt-[18px] mb-2 font-display text-[32px] tracking-[-0.045em] max-[700px]:text-[28px]">
             {signup ? 'Find your edge.' : 'Welcome back.'}
@@ -224,13 +261,24 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
           <p className="mt-[22px] text-center text-[13px] text-[#8a789b]">
             {signup ? 'Already have an account?' : 'New to ET Official?'}{' '}
             <Link
-              href={signup ? '/login' : '/signup'}
+              href={`${signup ? '/login' : '/signup'}${next ? `?next=${encodeURIComponent(next)}` : ''}`}
               className="ml-1 font-semibold text-violet-3 hover:text-white"
             >
               {signup ? 'Sign in' : 'Create an account'}
             </Link>
           </p>
-          <div className="mt-6 flex items-center justify-center gap-[7px] border-t border-[#ffffff0d] pt-5 text-[11px] text-[#6f6382]">
+          <p className="mt-4 text-center text-[12px] leading-[1.6] text-[#8a789b]">
+            By {signup ? 'creating an account' : 'signing in'} you agree to our{' '}
+            <Link href="/terms" className="underline underline-offset-2 hover:text-white">
+              Terms
+            </Link>{' '}
+            and{' '}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+          <div className="mt-5 flex items-center justify-center gap-[7px] border-t border-[#ffffff0d] pt-5 text-[11px] text-[#6f6382]">
             <ShieldCheck size={15} />
             Private journal. Secure sessions. Your data.
           </div>

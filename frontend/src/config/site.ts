@@ -10,7 +10,7 @@ export const site = {
   url: 'https://www.etofficial.com',
   tagline: 'Journal your trades. See your edge.',
   description:
-    'ET Official is a focused trading journal to track your performance, understand your behavior, and build a better process — plus trading courses and e-books to sharpen your edge.',
+    'A trading journal for binary, forex and gold traders: log every trade and review your P&L calendar and analytics. Plus Hindi and English trading courses from Engineer Trader.',
   /** Used for Twitter/X cards. Update if you create a handle. */
   twitter: '@etofficial',
   keywords: [

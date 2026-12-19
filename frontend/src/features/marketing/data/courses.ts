@@ -13,8 +13,10 @@ export interface CourseModule {
 }
 
 export interface Course {
-  /** URL slug: /courses/<id>. Also used as the in-page anchor id on course cards. */
+  /** Product ID (stored with orders, so it never changes). Also the anchor id on course cards. */
   id: string;
+  /** Public URL: /courses/<slug>. Old product-ID URLs 301-redirect here (next.config.ts). */
+  slug: string;
   number: string;
   level: string;
   title: string;
@@ -45,6 +47,7 @@ const sharedRequirements = [
 export const courses: Course[] = [
   {
     id: 'trading-foundations',
+    slug: 'trading-foundations',
     number: '00',
     level: 'FREE BEGINNER COURSE',
     title: 'Trading Foundations',
@@ -146,6 +149,7 @@ export const courses: Course[] = [
   },
   {
     id: 'basic-to-advanced-course',
+    slug: 'binary-et-strategies',
     number: '01',
     level: 'ET STRATEGIES',
     title: 'Binary ET Strategies',
@@ -239,6 +243,7 @@ export const courses: Course[] = [
   },
   {
     id: 'advanced-to-pro-course',
+    slug: 'basic-to-advanced-binary',
     number: '02',
     level: 'BASIC TO ADVANCED',
     title: 'Basic to Advanced Binary Trading',
@@ -355,7 +360,7 @@ export const forexMasterclass = {
   ],
 };
 export function getCourse(slug: string) {
-  return courses.find((course) => course.id === slug);
+  return courses.find((course) => course.slug === slug);
 }
 
 /** What every course includes (facts stated on the existing course cards). */
@@ -411,7 +416,7 @@ export const courseFaqs = [
   {
     question: 'Do I need to be an experienced trader?',
     answer:
-      'Basic to Advanced Binary Trading starts with foundational topics. Practise new ideas on a demo account before trading real money.',
+      'No. Trading Foundations is free and starts from zero, and Basic to Advanced Binary Trading (450 USDT) also begins with candlestick and chart foundations. Practise new ideas on a demo account before trading real money.',
   },
   {
     question: 'Will this course make me profitable?',

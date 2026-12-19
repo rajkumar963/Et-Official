@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { AuthForm } from '@/features/auth/components/auth-form';
 
 /** Crawlable (so this tag is read) but kept out of search results. */
@@ -9,10 +8,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function Login() {
-  return (
-    <Suspense fallback={<p>Loading sign in…</p>}>
-      <AuthForm />
-    </Suspense>
-  );
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : null);
+
+/** Query params are read here, on the server, so the form is in the HTML from the first byte. */
+export default async function LoginPage({ searchParams }: Props) {
+  const query = await searchParams;
+  return <AuthForm next={one(query.next)} errorCode={one(query.error)} />;
 }

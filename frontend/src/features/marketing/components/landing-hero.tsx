@@ -19,7 +19,13 @@ const wordBase =
   'inline-block whitespace-nowrap bg-[linear-gradient(100deg,#e9ddff_0%,#a78bfa_35%,#8b5cf6_60%,#22d3ee_100%)] bg-clip-text pr-[0.04em] text-transparent [transition:transform_0.7s_var(--ease-smooth),opacity_0.7s,filter_0.7s]';
 const wordHidden = 'absolute top-0 left-0 opacity-0 blur-[8px]';
 
+/**
+ * The server sends only the first word, so the H1 reads "Master your edge." to crawlers and
+ * link previews. The other words are added after hydration, inside an aria-hidden wrapper,
+ * with the first word kept for screen readers.
+ */
 function RotatingWord() {
+  const [mounted, setMounted] = useState(false);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState<number>();
   const words = useRef<(HTMLSpanElement | null)[]>([]);
@@ -30,13 +36,19 @@ function RotatingWord() {
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [index]);
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % rotatingWords.length), 2600);
     return () => window.clearInterval(id);
   }, []);
+  if (!mounted) {
+    return <span className={cn(wordBase, 'relative')}>{rotatingWords[0]}</span>;
+  }
   return (
-    <span
+    <>
+      <span className="sr-only">{rotatingWords[0]}</span>
+      <span
       className="relative -mb-[0.12em] inline-block overflow-hidden pb-[0.12em] text-left align-bottom [transition:width_0.6s_cubic-bezier(0.65,0,0.35,1)]"
       style={{ width }}
       aria-hidden="true"
@@ -59,7 +71,8 @@ function RotatingWord() {
           {word}
         </span>
       ))}
-    </span>
+      </span>
+    </>
   );
 }
 
@@ -154,10 +167,9 @@ export function LandingHero() {
         <h1 className="mt-[30px] font-display text-[length:clamp(42px,6.5vw,92px)] leading-[1.02] font-bold tracking-[-0.05em] text-[#fbfaff] max-[560px]:text-[length:clamp(38px,11.5vw,56px)]">
           <span className="block animate-[lp-line-in_1.1s_0.08s_var(--ease-smooth)_both]">
             Journal every trade.
-          </span>
+          </span>{' '}
           <span className="block animate-[lp-line-in_1.1s_0.22s_var(--ease-smooth)_both]">
-            Master your <span className="sr-only">edge.</span>
-            <RotatingWord />
+            Master your <RotatingWord />
           </span>
         </h1>
         <p

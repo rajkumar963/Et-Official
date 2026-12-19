@@ -24,7 +24,7 @@ const items: NavItem[] = [
   { label: 'Courses', homeHref: '/courses', pageHref: '/courses' },
   { label: 'E-books', homeHref: '/ebooks', pageHref: '/ebooks' },
   {
-    label: 'Account and Update',
+    label: 'Brokers',
     children: [
       {
         label: 'Binary Trading',
@@ -62,7 +62,7 @@ const linkBase =
 const linkClosed = 'hover:bg-[#ffffff0a] hover:text-white';
 const linkOpen = 'max-[1120px]:py-[13px] max-[1120px]:text-[15px]';
 
-/** "Account and Update" expands to Binary / Forex. Popover on desktop, inline list in the mobile menu. */
+/** "Brokers" expands to Binary / Forex. Popover on desktop, inline list in the mobile menu. */
 function NavDropdown({
   item,
   pathname,
@@ -159,9 +159,11 @@ function NavDropdown({
           aria-hidden="true"
         />
       </button>
-      {open && (
+      {/* Always in the HTML (hidden when closed) so the links work for crawlers and without JS. */}
+      {(
         <div
           role="menu"
+          hidden={!open}
           className="absolute left-1/2 top-[calc(100%+8px)] z-50 w-[270px] -translate-x-1/2 rounded-[16px] border border-[#ffffff14] bg-[rgba(12,12,21,0.96)] p-2 shadow-[0_18px_50px_#00000080,inset_0_1px_0_#ffffff0d] backdrop-blur-[18px] animate-[lp-rise-in_0.2s_both]"
         >
           {panelItems}
